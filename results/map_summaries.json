@@ -1,0 +1,82 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "chunk_size": 1000,
+  "max_output_tokens": 256,
+  "temperature": 0,
+  "seed": 42,
+  "summaries": [
+    {
+      "chunk_number": 1,
+      "chunk_tokens": 879,
+      "prompt_tokens": 936,
+      "summary_tokens": 143,
+      "summary": "EMMA is a novel memory-enhanced encoder–decoder transformer designed for long document summarization (LDS). It processes long inputs chunk by chunk, saving intermediate knowledge and using cross-memory attention to enrich the current context with previous salient information. By introducing short- and long-term memory layers, EMMA decouples GPU memory usage from input length, enabling efficient processing without quadratic memory growth. Experiments on diverse domains show EMMA achieves performance comparable to state-of-the-art baselines while using significantly less GPU memory during training and inference. Key contributions include the introduction of EMMA, extensive analysis of its performance under full-resource and few-shot settings, and demonstrating that its GPU memory requirement remains constant regardless of input length.",
+      "done_reason": "stop"
+    },
+    {
+      "chunk_number": 2,
+      "chunk_tokens": 936,
+      "prompt_tokens": 992,
+      "summary_tokens": 232,
+      "summary": "The excerpt discusses long document summarization (LDS) and introduces EMMA, a novel memory-augmented transformer designed specifically for LDS. While prior memory-based models like TRASFORMERXL, COMPRESSIVE TRANSFORMER, ERNIE-DOC, and ∞-FORMER incorporate memory for long sequences, they are decoder-only and focus on open-generation tasks, neglecting LDS. Existing approaches to LDS include hierarchical models, segmentation-based methods with fusion-in-decoder and marginalized decoding, and sparse attention transformers, but none effectively handle a single target summary across segmented inputs. EMMA addresses this by using a sentence-level segmentation algorithm to divide long documents into non-overlapping chunks of max Lc tokens, then pairing each chunk with a target sentence that maximizes ROUGE-1 precision. This transforms the problem into a set of small source-target pairs, enabling the model to process infinitely long documents with fixed GPU memory by recurrently reading chunks, storing relevant information, and reusing it to generate chunk-level summaries, which are concatenated into a final summary. EMMA is the first memory-augmented model designed for LDS with a single target output.",
+      "done_reason": "stop"
+    },
+    {
+      "chunk_number": 3,
+      "chunk_tokens": 935,
+      "prompt_tokens": 992,
+      "summary_tokens": 174,
+      "summary": "The excerpt describes a memory-enhanced transformer model based on BART. It introduces a layer-level memory mechanism to enable the model to retain and utilize information across chunks of text. The architecture includes a cross-memory attention module that allows the current chunk's hidden state to be compared with previous chunks' hidden states via attention. A residual connection enables the model to learn how much to rely on the memory. After processing each chunk, the hidden state is passed through a stop-gradient function to update the short-term memory without increasing training GPU memory, allowing processing of arbitrarily long documents. To prevent loss of long-term details, a long-term memory matrix is maintained and updated with a compression ratio γ = 0.7. The final memory used in cross-memory attention is formed by concatenating the short-term and long-term memories. The model is trained and used for inference with this architecture.",
+      "done_reason": "stop"
+    },
+    {
+      "chunk_number": 4,
+      "chunk_tokens": 979,
+      "prompt_tokens": 1035,
+      "summary_tokens": 256,
+      "summary": "EMMA takes chunk–target pairs as input and is trained to predict the next token by minimizing the negative log-likelihood: L = −1/|t| ∑ᵢ=¹ log p(yᵢ|y₁:i−₁, c), where c is the input chunk and y₁:t is the target sequence. Training uses only non-empty target pairs (cᵢ, tᵢ), while inference considers all chunks and concatenates their individual summaries to form the final output. EMMA has quadratic space complexity O(L²ᶜ) with respect to chunk size Lᶜ, due to the encoder self-attention mechanism inherited from BART. For a document of length Lᴰ, it is split into at most ⌈Lᴰ/Lᶜ⌉ chunks, and the space complexity remains constant regardless of document length. In experiments, EMMA is evaluated on GOVREPORT (government reports), PUBMED (biomedical articles), and BILLSUM (U.S. congressional bills) under full training and few-shot learning. Training uses up to 20,000 instances per dataset, with specific splits for GOVREPORT and PUBMED, and a sampling strategy of 10 and 100 instances for BILLSUM. Evaluation uses",
+      "done_reason": "length"
+    },
+    {
+      "chunk_number": 5,
+      "chunk_tokens": 700,
+      "prompt_tokens": 756,
+      "summary_tokens": 256,
+      "summary": "MTL-ABS combines transfer learning and meta-learning using adapter modules. To evaluate the contribution of document segmentation versus memory, EMMA is compared with SE3, a semantic self-segmentation method that avoids truncation by creating correlated source–target chunk pairs and concatenates individually summarized chunks (no memory extension or architectural changes); this is referred to as SE3+BART. EMMA is trained for 10 epochs in base (192M parameters) and large (508M parameters) versions, using AdamW optimizer (β1=0.9, β2=0.99), dropout of 10%, learning rate of 3×10⁻⁵, batch size of 1, and fixed seed 42. Inference uses beam width 5, n-gram repetition prevention (size 5), and summary lengths of 400–1000 for GOVREPORT and 100–700 for PUBMED with repetition penalty 1. Experiments are conducted on an RTX 3090 GPU (24GB), 64GB RAM, and AMD EPYC 7443 CPU, using Ubuntu 20.04.3 LTS and",
+      "done_reason": "length"
+    },
+    {
+      "chunk_number": 6,
+      "chunk_tokens": 984,
+      "prompt_tokens": 1040,
+      "summary_tokens": 211,
+      "summary": "The excerpt evaluates EMMA, a memory-enhanced summarization model, through few-shot learning and ablation studies. In few-shot learning on the BILLSUM dataset with 10 and 100 training instances, EMMA-BASE outperforms baseline models (PEGASUS, MTL-ABS, SE3) in ROUGE F1 scores, achieving higher scores than baselines, especially with 100 instances (37.55 vs. 36.34 for SE3). This indicates EMMA's strong performance in low-resource settings, with improved ROUGE scores over SE3 confirming the value of memory over segmentation alone. In ablation studies using GOVREPORT training (1000 samples, 3 epochs), removing backpropagation across chunks reduces performance, suggesting increased learning complexity. Removing the long-term memory module also degrades summary quality, confirming its importance. EMMA-BASE and EMMA-LARGE achieve higher ROUGE scores than all baselines in both full and partial evaluation metrics.",
+      "done_reason": "stop"
+    },
+    {
+      "chunk_number": 7,
+      "chunk_tokens": 837,
+      "prompt_tokens": 894,
+      "summary_tokens": 224,
+      "summary": "The excerpt describes ablation studies and GPU memory analysis of a memory-enhanced language model (EMMA) compared to linear-attention models like LED and HEPOS. Ablation studies show that the last two layers of the encoder activate memory most effectively, with results (R1: 59.99, R2: 23.96, RL: 56.35) matching those of Rae and Razavi [46]. Table 5 confirms that the last two layers yield the best performance. The model's GPU memory usage remains stable regardless of input length during training and inference, unlike linear-attention models (e.g., LED, HEPOS) whose memory consumption scales with input size and requires up to 48 GB for 16K tokens. In a 24 GB setup, DYLE only handles K=10 with lower performance. EMMA achieves comparable GOVREPORT results using less than 24 GB of GPU memory, with no increase in memory usage as input length grows. This property is due to interrupting backpropagation through chunks.",
+      "done_reason": "stop"
+    },
+    {
+      "chunk_number": 8,
+      "chunk_tokens": 967,
+      "prompt_tokens": 1023,
+      "summary_tokens": 256,
+      "summary": "The excerpt describes an evaluation of EMMA's summarization performance across varying chunk sizes. Input documents were split into chunks, with memory usage at inference depending only on the processing of a single chunk. Table 6 shows that ROUGE scores slightly decreased with smaller chunk sizes, but EMMA maintained a good balance between chunk size and summary quality. Smaller chunk sizes (e.g., 256–384 tokens) reduced GPU memory usage, with a significant drop observed between 384 and 512 tokens. GPU usage scaled linearly with chunk size, and chunks between 384 and 512 tokens offered the best trade-off between memory efficiency and performance. Figure 4 illustrates this, showing reduced GPU memory and usage in that range.  \n\nA human evaluation study assessed 50 document–summary pairs (25 from GOVREPORT and PUBMED) using three evaluators with legal and medical expertise. Evaluators rated summaries on informativeness, fluency, factuality, and succinctness using a best–worst scale. Inter-rater agreement was 0.60, and results showed a clear preference for EMMA over LED. EMMA produced more concise, factually accurate, and comprehensive summaries, especially as target",
+      "done_reason": "length"
+    },
+    {
+      "chunk_number": 9,
+      "chunk_tokens": 365,
+      "prompt_tokens": 421,
+      "summary_tokens": 143,
+      "summary": "EMMA is the first memory-enhanced encoder–decoder transformer for long-document summarization. It uses a segmentation algorithm to split documents and pair chunks with relevant summary parts, and a recursive memory module to store information from past chunks. Tested on multiple domains, EMMA achieves competitive results under full training and outperforms prior models in few-shot learning. Performance remains stable regardless of document length when chunk size is fixed, and low chunk sizes maintain high summarization quality on limited hardware. Ablation studies support its design. The model shows that memory enhancement improves summarization quality by preserving semantic linkage between chunks, and enables efficient performance on low-resource hardware. This work advocates further research into efficient memory-enhanced language models.",
+      "done_reason": "stop"
+    }
+  ]
+}

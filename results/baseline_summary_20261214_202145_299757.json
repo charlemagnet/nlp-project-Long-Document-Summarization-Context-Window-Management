@@ -1,0 +1,13 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "max_input_tokens": 3000,
+  "actual_input_tokens": 3000,
+  "prompt_tokens": 3063,
+  "max_output_tokens": 384,
+  "temperature": 0,
+  "seed": 42,
+  "done_reason": "stop",
+  "summary_tokens": 157,
+  "baseline_summary": "In long document summarization, state-of-the-art transformer models face severe memory limitations due to quadratic self-attention complexity, forcing truncation and losing critical context. To address this, we propose EMMA, a memory-enhanced encoder–decoder transformer that processes long documents chunk by chunk, preserving salient information through short- and long-term memory layers. EMMA introduces cross-memory attention to compare current chunks with past hidden states, and employs gradient stopping and memory compression to maintain fixed GPU memory usage regardless of input length. Extensive experiments on diverse domains show EMMA achieves performance comparable to strong baselines while using significantly less GPU memory during training and inference. Crucially, EMMA’s space complexity remains bounded by the chunk size, enabling it to handle infinitely long documents with constant memory overhead."
+}
