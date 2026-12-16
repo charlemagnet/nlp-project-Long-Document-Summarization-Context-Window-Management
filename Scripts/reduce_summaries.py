@@ -14,8 +14,6 @@ MAX_OUTPUT_TOKENS = 384
 CONTEXT_MARGIN = 128
 
 project_dir = Path(__file__).resolve().parent.parent
-output_dir = project_dir / "results"
-
 
 def load_map_results(file_path):
     with file_path.open("r", encoding="utf-8") as input_file:
@@ -151,7 +149,8 @@ def main():
         "final_summary": summary,
     }
 
-    output_dir.mkdir(exist_ok=True)
+    output_dir = project_dir / "results" / "reduce" / f"chunk_{data['chunk_size']}"
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     output_path = output_dir / f"reduce_summary_{run_id}.json"

@@ -18,8 +18,7 @@ TEMPERATURE = 0
 SEED = 42
 
 project_dir = Path(__file__).resolve().parent.parent
-output_dir = project_dir / "results"
-
+output_dir = project_dir / "results" / "baseline" / f"input_{MAX_INPUT_TOKENS}"
 
 def truncate_document(text, max_tokens):
     token_ids = tokenizer.encode(text, add_special_tokens=False)
@@ -125,8 +124,8 @@ def main():
         "baseline_summary": summary,
     }
 
-    output_dir.mkdir(exist_ok=True)
-
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     output_path = output_dir / f"baseline_summary_{run_id}.json"
 

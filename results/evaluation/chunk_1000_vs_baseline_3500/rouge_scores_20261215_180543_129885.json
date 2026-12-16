@@ -1,0 +1,40 @@
+{
+  "reference_file": "data\\reference.txt",
+  "map_reduce_file": "reduce_summary_20261214_201400_761822.json",
+  "baseline_file": "baseline_summary_20261214_202319_397710.json",
+  "use_stemmer": true,
+  "map_reduce_scores": {
+    "rouge1": {
+      "precision": 0.3835616438356164,
+      "recall": 0.34355828220858897,
+      "f1": 0.3624595469255663
+    },
+    "rouge2": {
+      "precision": 0.04827586206896552,
+      "recall": 0.043209876543209874,
+      "f1": 0.045602605863192175
+    },
+    "rougeL": {
+      "precision": 0.17123287671232876,
+      "recall": 0.15337423312883436,
+      "f1": 0.1618122977346278
+    }
+  },
+  "baseline_scores": {
+    "rouge1": {
+      "precision": 0.4695121951219512,
+      "recall": 0.4723926380368098,
+      "f1": 0.4709480122324159
+    },
+    "rouge2": {
+      "precision": 0.11042944785276074,
+      "recall": 0.1111111111111111,
+      "f1": 0.11076923076923076
+    },
+    "rougeL": {
+      "precision": 0.21341463414634146,
+      "recall": 0.2147239263803681,
+      "f1": 0.21406727828746178
+    }
+  }
+}

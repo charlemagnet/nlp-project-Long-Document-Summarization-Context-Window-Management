@@ -1,0 +1,13 @@
+{
+  "source_map_file": "map_summaries_20261215_182446_646438.json",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "map_chunk_size": 500,
+  "reduce_max_output_tokens": 384,
+  "temperature": 0,
+  "seed": 42,
+  "reduce_prompt_tokens": 3247,
+  "final_summary_tokens": 200,
+  "done_reason": "stop",
+  "final_summary": "Long Document Summarization (LDS) faces challenges due to input truncation and quadratic memory growth in standard transformers, limiting real-world applicability. EMMA, a memory-enhanced encoder–decoder transformer, addresses this by segmenting long documents into non-overlapping chunks and pairing each with a target summary to form independent source-target pairs. It introduces short- and long-term memory layers with cross-memory attention, enabling the model to retain and reuse past context during processing. A stop-gradient mechanism ensures GPU memory remains constant regardless of input length, decoupling memory usage from document size. Evaluated on GOVREPORT, PUBMED, and BILLSUM, EMMA achieves competitive or superior ROUGE scores compared to baselines, outperforming models in both full training and few-shot settings. Ablation studies confirm the importance of memory modules and optimal layer placement. EMMA demonstrates state-of-the-art summarization quality with significantly reduced hardware demands, maintaining strong performance across diverse domains and summary lengths."
+}

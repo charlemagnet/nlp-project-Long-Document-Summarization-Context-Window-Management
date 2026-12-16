@@ -1,0 +1,13 @@
+{
+  "source_map_file": "map_summaries_20261214_200121_158356.json",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "map_chunk_size": 1000,
+  "reduce_max_output_tokens": 384,
+  "temperature": 0,
+  "seed": 42,
+  "reduce_prompt_tokens": 1652,
+  "final_summary_tokens": 192,
+  "done_reason": "stop",
+  "final_summary": "EMMA is a memory-enhanced encoder–decoder transformer designed to address long-document summarization by segmenting inputs into chunks and using short- and long-term memory layers to retain and reuse salient information across chunks. Through cross-memory attention, it enables semantic linkage between chunks while maintaining consistent GPU memory usage regardless of input length, overcoming the quadratic memory growth of standard transformers. Trained via chunk–target pair optimization and evaluated on GOVREPORT, PUBMED, and BILLSUM, EMMA outperforms BART, LED, HEPOS, and SUMMN in ROUGE scores, especially in few-shot and long-input settings. Ablation studies confirm the critical role of long-term memory and optimal performance with the last two encoder layers. Human evaluations show strong preference for EMMA’s concise, factual, and fluent summaries, with 70% of pairs rated as best, and stable GPU efficiency across chunk sizes, enabling deployment on low-resource systems."
+}

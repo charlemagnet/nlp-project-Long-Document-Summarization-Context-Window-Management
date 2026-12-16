@@ -11,13 +11,19 @@ MODEL_NAME = "qwen3:4b-instruct-2507-q4_K_M"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
 NUM_CTX = 4096
-CHUNK_SIZE = 1000
+CHUNK_SIZE = 500
 MAX_OUTPUT_TOKENS = 384
 TEMPERATURE = 0
 SEED = 42
 
 project_dir = Path(__file__).resolve().parent.parent
-output_dir = project_dir / "results"
+output_dir = (
+    project_dir
+    / "results"
+    / "map"
+    / f"chunk_{CHUNK_SIZE}"
+    / f"output_{MAX_OUTPUT_TOKENS}"
+)
 run_id = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 output_path = output_dir / f"map_summaries_{run_id}.json"
 
@@ -107,8 +113,8 @@ def main():
         print(f"Done reason: {result['done_reason']}")
         print(f"Summary:\n{result['summary']}")
 
-    output_dir.mkdir(exist_ok=True)
-
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
     output = {
         "model": MODEL_NAME,
         "num_ctx": NUM_CTX,
