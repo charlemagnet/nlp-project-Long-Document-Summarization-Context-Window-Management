@@ -1,0 +1,96 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "max_output_tokens": 32,
+  "context_margin": 128,
+  "temperature": 0,
+  "seed": 42,
+  "source_file": "data/document.txt",
+  "source_sha256": "6e1ffb81455cdaaa51d9d9288f9f37b2506631cd5b0fa8c62a05ada519b1e235",
+  "article_excerpt_tokens": 3000,
+  "target_positions": {
+    "beginning": 150,
+    "middle": 1500,
+    "end": 2850
+  },
+  "target_cases": [
+    {
+      "id": "case_1",
+      "project": "Arven",
+      "code": "LQM-3816"
+    },
+    {
+      "id": "case_2",
+      "project": "Besra",
+      "code": "TFP-6042"
+    },
+    {
+      "id": "case_3",
+      "project": "Corim",
+      "code": "HVN-7295"
+    }
+  ],
+  "distractors": [
+    {
+      "project": "Neral",
+      "code": "LQM-3814",
+      "position": 250
+    },
+    {
+      "project": "Pelor",
+      "code": "LQM-3815",
+      "position": 450
+    },
+    {
+      "project": "Savin",
+      "code": "LQM-3817",
+      "position": 650
+    },
+    {
+      "project": "Teran",
+      "code": "LQM-3818",
+      "position": 850
+    },
+    {
+      "project": "Valen",
+      "code": "TFP-6040",
+      "position": 1050
+    },
+    {
+      "project": "Wesil",
+      "code": "TFP-6041",
+      "position": 1250
+    },
+    {
+      "project": "Xeran",
+      "code": "TFP-6043",
+      "position": 1650
+    },
+    {
+      "project": "Yorin",
+      "code": "TFP-6044",
+      "position": 1850
+    },
+    {
+      "project": "Zemar",
+      "code": "HVN-7293",
+      "position": 2050
+    },
+    {
+      "project": "Borel",
+      "code": "HVN-7294",
+      "position": 2250
+    },
+    {
+      "project": "Deren",
+      "code": "HVN-7296",
+      "position": 2450
+    },
+    {
+      "project": "Falin",
+      "code": "HVN-7297",
+      "position": 2650
+    }
+  ],
+  "note": "All project names and codes are synthetic test insertions. They are not claims from the source article."
+}

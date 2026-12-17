@@ -1,0 +1,33 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "max_output_tokens": 32,
+  "context_margin": 128,
+  "temperature": 0,
+  "seed": 42,
+  "positions": {
+    "beginning": 1,
+    "middle": 12,
+    "end": 23
+  },
+  "cases": [
+    {
+      "id": "case_1",
+      "fact": "The verification code for the Arven project is LQM-3816.",
+      "question": "What is the verification code for the Arven project?",
+      "answer": "LQM-3816"
+    },
+    {
+      "id": "case_2",
+      "fact": "The verification code for the Besra project is TFP-6042.",
+      "question": "What is the verification code for the Besra project?",
+      "answer": "TFP-6042"
+    },
+    {
+      "id": "case_3",
+      "fact": "The verification code for the Corim project is HVN-7295.",
+      "question": "What is the verification code for the Corim project?",
+      "answer": "HVN-7295"
+    }
+  ]
+}

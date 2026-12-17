@@ -1,0 +1,23 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "results_by_position": {
+    "beginning": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "middle": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "end": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    }
+  }
+}

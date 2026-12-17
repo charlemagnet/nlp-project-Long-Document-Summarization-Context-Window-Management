@@ -1,0 +1,38 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "max_output_tokens": 32,
+  "context_margin": 128,
+  "temperature": 0,
+  "seed": 42,
+  "source_file": "data/document.txt",
+  "source_sha256": "6e1ffb81455cdaaa51d9d9288f9f37b2506631cd5b0fa8c62a05ada519b1e235",
+  "article_token_limit": 3000,
+  "actual_excerpt_tokens": 3000,
+  "requested_positions": {
+    "beginning": 150,
+    "middle": 1500,
+    "end": 2850
+  },
+  "cases": [
+    {
+      "id": "case_1",
+      "fact": "The Arven project uses the internal code LQM-3816 for its document review process.",
+      "question": "What is the internal code for the Arven project?",
+      "answer": "LQM-3816"
+    },
+    {
+      "id": "case_2",
+      "fact": "The Besra project uses the internal code TFP-6042 for its document review process.",
+      "question": "What is the internal code for the Besra project?",
+      "answer": "TFP-6042"
+    },
+    {
+      "id": "case_3",
+      "fact": "The Corim project uses the internal code HVN-7295 for its document review process.",
+      "question": "What is the internal code for the Corim project?",
+      "answer": "HVN-7295"
+    }
+  ],
+  "note": "The target facts are synthetic and were inserted into the prompt. They are not claims from the source article."
+}

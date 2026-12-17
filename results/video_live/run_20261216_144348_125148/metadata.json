@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "num_ctx": 4096,
+  "temperature": 0,
+  "seed": 42,
+  "map_max_output_tokens": 384,
+  "reduce_max_output_tokens": 384,
+  "video_file": "data\\video_document.txt",
+  "video_sha256": "91b626d9028aced031801d4b7531f732aa4d47c2beaa1cf2036bfdef010506f3",
+  "reference_file": "data\\reference.txt",
+  "reference_sha256": "416135ab2a00cafabb302fd8249a1b1d214cbd51c496b3ad24cdf88bf974a82a",
+  "reference_provenance": "Authors' human-written full-paper abstract; scope differs from excerpt.",
+  "chunk_sizes": [
+    1000,
+    500
+  ]
+}

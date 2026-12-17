@@ -1,0 +1,26 @@
+{
+  "chunk_size": 1000,
+  "chunk_count": 3,
+  "map_file": "map_1000.jsonl",
+  "reduce_prompt_tokens": 576,
+  "final_summary": "EMMA is a memory-enhanced encoder–decoder transformer designed to address long document summarization (LDS) by processing documents chunk by chunk. It integrates short- and long-term memory layers, using cross-memory attention to enrich context with prior salient information. A recurrent memory mechanism updates short-term memory with stop-gradient operations, while a long-term memory matrix is maintained with a 0.7 compression ratio and combined with the short-term memory for cross-attention. This architecture enables the model to handle infinitely long documents without increasing GPU memory, avoiding quadratic self-attention growth and truncation. EMMA achieves performance comparable to state-of-the-art models across domains, demonstrating strong generalization in both full-resource and few-shot settings, with consistent GPU memory usage regardless of input length.",
+  "done_reason": "stop",
+  "rouge": {
+    "rouge1": {
+      "precision": 0.4883720930232558,
+      "recall": 0.38650306748466257,
+      "f1": 0.4315068493150685
+    },
+    "rouge2": {
+      "precision": 0.125,
+      "recall": 0.09876543209876543,
+      "f1": 0.1103448275862069
+    },
+    "rougeL": {
+      "precision": 0.24031007751937986,
+      "recall": 0.1901840490797546,
+      "f1": 0.2123287671232877
+    }
+  },
+  "elapsed_seconds": 24.68617980000272
+}

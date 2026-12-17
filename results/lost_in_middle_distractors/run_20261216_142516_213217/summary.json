@@ -1,0 +1,24 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "source_file": "data/document.txt",
+  "source_sha256": "6e1ffb81455cdaaa51d9d9288f9f37b2506631cd5b0fa8c62a05ada519b1e235",
+  "article_excerpt_tokens": 3000,
+  "distractor_count": 12,
+  "results_by_position": {
+    "beginning": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "middle": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "end": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    }
+  }
+}
